@@ -6,6 +6,12 @@ Web Audio API によるリアルタイムのピッチ検出と、HTML5 Canvas �
 
 ---
 
+## 公開URL（Webアプリ）
+👉 **https://mtysyss.github.io/blues-harp-simulator/**
+
+
+---
+
 ## 主な機能
 
 ### 1. リアルな2枚リード物理モデルと動画再現
