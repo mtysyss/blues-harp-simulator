@@ -1,0 +1,482 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #1a1c23;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+header {
+  margin-bottom: 14px;
+  text-align: center;
+  width: 100%;
+  max-width: 820px;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  background-color: #2f855a;
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+main {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.harp-config-panel,
+.hole-selector-panel,
+.control-panel,
+.monitor-panel {
+  background-color: #252834;
+  border: 1px solid #363b4e;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+/* 機種・キー設定 */
+.config-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.config-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.config-item label {
+  font-size: 0.78rem;
+  color: #a0aec0;
+  font-weight: bold;
+}
+
+/* iOS Safariの自動ズーム防止のためフォントサイズ16pxを確保 */
+.config-item select,
+.config-item input[type="number"] {
+  background-color: #1e2029;
+  color: #e2e8f0;
+  border: 1px solid #4a5568;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 16px;
+  width: 100%;
+  min-height: 44px;
+}
+
+.spec-info {
+  font-size: 0.8rem;
+  color: #90cdf4;
+  background-color: #1e2029;
+  padding: 8px 10px;
+  border-radius: 6px;
+  line-height: 1.4;
+}
+
+/* 穴選択パネル */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.section-title {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #cbd5e0;
+}
+
+.hole-guide {
+  font-size: 0.85rem;
+  color: #ecc94b;
+  font-family: monospace;
+}
+
+.hole-buttons {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+}
+
+.hole-btn {
+  background-color: #1e2029;
+  color: #e2e8f0;
+  border: 1px solid #4a5568;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 50px;
+  padding: 6px 2px;
+  cursor: pointer;
+  transition: all 0.12s;
+  touch-action: manipulation;
+}
+
+.hole-btn:active {
+  transform: scale(0.96);
+}
+
+.hole-btn.selected {
+  background-color: #d69e2e;
+  color: #1a202c;
+  border-color: #ecc94b;
+  box-shadow: 0 0 10px rgba(236, 201, 75, 0.45);
+}
+
+.hole-num {
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+.hole-sub-notes {
+  font-size: 0.68rem;
+  opacity: 0.85;
+  font-family: monospace;
+}
+
+/* リアルタイム解析モニター（演奏中に見やすいようCanvas直上に配置） */
+.monitor-panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.7fr;
+  gap: 10px;
+  text-align: center;
+}
+
+.stat-box {
+  background-color: #1e2029;
+  padding: 10px 8px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.highlight-box {
+  border: 1px solid #4a5568;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: #a0aec0;
+}
+
+.stat-value {
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-family: monospace;
+  color: #63b3ed;
+}
+
+.technique-text {
+  color: #ecc94b;
+}
+
+/* Canvasエリア */
+.canvas-container {
+  background-color: #14161c;
+  border: 1px solid #363b4e;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* コントロールパネル */
+.input-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.primary-btn {
+  background-color: #3182ce;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  min-height: 46px;
+  transition: background-color 0.2s;
+  touch-action: manipulation;
+}
+
+.primary-btn:hover {
+  background-color: #2b6cb0;
+}
+
+.primary-btn.active {
+  background-color: #e53e3e;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #3182ce;
+}
+
+.manual-controls {
+  background-color: #1e2029;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.quick-preset-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-divider {
+  color: #4a5568;
+  margin: 0 2px;
+}
+
+.mini-btn {
+  background-color: #2d3748;
+  color: #e2e8f0;
+  border: 1px solid #4a5568;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  min-height: 38px;
+  touch-action: manipulation;
+}
+
+.mini-btn:active {
+  background-color: #4a5568;
+}
+
+.mini-btn.blow-btn {
+  border-color: #3182ce;
+}
+
+.mini-btn.draw-btn {
+  border-color: #38a169;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+/* タッチ操作しやすい大きめのスライダー */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: #2d3748;
+  border-radius: 4px;
+  outline: none;
+  margin: 6px 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #63b3ed;
+  cursor: pointer;
+  border: 2px solid #1a202c;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #63b3ed;
+  cursor: pointer;
+  border: 2px solid #1a202c;
+}
+
+.advanced-settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.playback-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* =========================================================
+   スマホ縦画面向けレスポンシブ調整 (640px以下)
+   ========================================================= */
+@media (max-width: 640px) {
+  body {
+    padding: 10px;
+  }
+
+  header {
+    margin-bottom: 10px;
+  }
+
+  header h1 {
+    font-size: 1.15rem;
+  }
+
+  main {
+    gap: 10px;
+  }
+
+  .harp-config-panel,
+  .hole-selector-panel,
+  .control-panel,
+  .monitor-panel {
+    padding: 12px;
+  }
+
+  /* 機種を全幅1段目、キーと基準ピッチを2段目に横並び */
+  .config-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .config-grid .config-item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* 穴ボタンを5列×2段にして押しやすくする */
+  .hole-buttons {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .hole-btn {
+    min-height: 54px;
+  }
+
+  /* マイク開始ボタンを全幅にして片手で押しやすくする */
+  .primary-btn {
+    width: 100%;
+    font-size: 1.05rem;
+    padding: 14px;
+  }
+
+  /* モニター：奏法を1段目全幅で大きく、周波数とレベルを2段目に配置 */
+  .monitor-panel {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .monitor-panel .highlight-box {
+    grid-column: 1 / -1;
+  }
+
+  .monitor-panel .highlight-box .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .stat-value {
+    font-size: 0.98rem;
+  }
+
+  /* テスト用クイックボタンの区切り線を隠して2列グリッドで綺麗に整列 */
+  .btn-divider {
+    display: none;
+  }
+
+  .quick-preset-btns {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .mini-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* 詳細スライダーを縦1列にして指の干渉を防止 */
+  .advanced-settings-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* 一時停止・コマ送りボタンも均等幅で大きく */
+  .playback-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+}

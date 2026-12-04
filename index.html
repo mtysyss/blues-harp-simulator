@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1a1c23">
+  <title>Blues Harp Reed Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Blues Harp Reed Simulator <span class="badge">Mobile Ready</span></h1>
+  </header>
+
+  <main>
+    <!-- 1. 穴番号選択パネル（演奏中もっとも頻繁に触るため最上部に配置） -->
+    <section class="hole-selector-panel">
+      <div class="panel-header">
+        <span class="section-title">吹く穴を選択（1〜10番）</span>
+        <span id="hole-note-guide" class="hole-guide">4番穴：Blow C5 / Draw D5</span>
+      </div>
+      <div id="hole-buttons" class="hole-buttons"></div>
+    </section>
+
+    <!-- 2. リアルタイム解析モニター -->
+    <section class="monitor-panel">
+      <div class="stat-box highlight-box">
+        <span class="stat-label">判定された奏法</span>
+        <span id="disp-technique" class="stat-value technique-text">待機中</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">検出周波数 / 音名</span>
+        <span id="disp-freq" class="stat-value">--- Hz (---)</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">入力レベル</span>
+        <span id="disp-level" class="stat-value">0 %</span>
+      </div>
+    </section>
+
+    <!-- 3. リード振動アニメーション描画エリア -->
+    <section class="canvas-container">
+      <canvas id="reed-canvas" width="800" height="380"></canvas>
+    </section>
+
+    <!-- 4. マイク入力・マニュアルテスト・再生コントロール -->
+    <section class="control-panel">
+      <div class="input-mode">
+        <button id="btn-mic-toggle" class="primary-btn">🎤 マイク入力を開始</button>
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-manual-mode">
+          テスト用マニュアルスライダーを使う
+        </label>
+      </div>
+
+      <!-- マニュアルテスト用コントロール -->
+      <div id="manual-controls" class="manual-controls hidden">
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <label for="slider-freq">仮想周波数: <span id="val-manual-freq">587</span> Hz</label>
+            <div class="quick-preset-btns">
+              <!-- 吹き（ブロー）系 -->
+              <button type="button" class="mini-btn blow-btn" id="btn-test-blow">通常ブロー</button>
+              <button type="button" class="mini-btn blow-btn" id="btn-test-blow-bend">ブローベンド</button>
+              <button type="button" class="mini-btn blow-btn" id="btn-test-overblow">オーバーブロー</button>
+              <span class="btn-divider">|</span>
+              <!-- 吸い（ドロー）系 -->
+              <button type="button" class="mini-btn draw-btn" id="btn-test-draw">通常ドロー</button>
+              <button type="button" class="mini-btn draw-btn" id="btn-test-draw-bend">ドローベンド</button>
+              <button type="button" class="mini-btn draw-btn" id="btn-test-overdraw">オーバードロー</button>
+            </div>
+          </div>
+          <input type="range" id="slider-freq" min="150" max="2600" value="587" step="1">
+        </div>
+        <div class="slider-group">
+          <label for="slider-vol">仮想息圧(振幅): <span id="val-manual-vol">65</span> %</label>
+          <input type="range" id="slider-vol" min="0" max="100" value="65" step="1">
+        </div>
+      </div>
+
+      <!-- 描画・マイク感度パラメータ調整 -->
+      <div class="advanced-settings-grid">
+        <div class="slider-group">
+          <label for="slider-slowmo">視覚スロー倍率: 1 / <span id="val-slowmo">60</span> 倍速</label>
+          <input type="range" id="slider-slowmo" min="20" max="150" value="60" step="5">
+        </div>
+        <div class="slider-group">
+          <label for="slider-noise">マイクノイズ除去しきい値: <span id="val-noise">1.5</span> %</label>
+          <input type="range" id="slider-noise" min="0.5" max="8.0" value="1.5" step="0.5">
+        </div>
+      </div>
+
+      <!-- 再生・コマ送りコントロール -->
+      <div class="playback-controls">
+        <button type="button" class="mini-btn" id="btn-pause">⏸ 一時停止 / 再開</button>
+        <button type="button" class="mini-btn" id="btn-step">⏭ 1コマ送り</button>
+      </div>
+    </section>
+
+    <!-- 5. ハープ機種・キー設定パネル -->
+    <section class="harp-config-panel">
+      <div class="config-grid">
+        <div class="config-item">
+          <label for="select-preset">使用ブルースハープ（機種プリセット）</label>
+          <select id="select-preset"></select>
+        </div>
+        <div class="config-item">
+          <label for="select-key">キー (Key)</label>
+          <select id="select-key"></select>
+        </div>
+        <div class="config-item">
+          <label for="input-base-freq">基準ピッチ A4 (Hz)</label>
+          <input type="number" id="input-base-freq" min="430" max="446" step="0.5" value="443.0">
+        </div>
+      </div>
+      <div id="preset-spec-info" class="spec-info">
+        調律: コンプロマイズド調律 / リード材質: ブラス (真鍮)
+      </div>
+    </section>
+  </main>
+
+  <script src="js/presets.js"></script>
+  <script src="js/audio-analyzer.js"></script>
+  <script src="js/harp-physics.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
