@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ブルースハープ音響物理・奏法メカニズム調査インフォグラフィック</title>
+  <style>
+    :root {
+      --bg-primary: #0f111a;
+      --bg-card: #1a1d2d;
+      --bg-card-inner: #24283b;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent-gold: #ecc94b;
+      --accent-blue: #4299e1;
+      --accent-green: #48bb78;
+      --accent-red: #f56565;
+      --accent-orange: #ed8936;
+      --border-color: #2d3748;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    header {
+      text-align: center;
+      padding: 40px 24px;
+      background: linear-gradient(135deg, #1e2235 0%, #151828 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold), var(--accent-green));
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(236, 201, 75, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(236, 201, 75, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Section Styling */
+    section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .section-num {
+      background: var(--accent-gold);
+      color: #1a202c;
+      font-weight: 900;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    /* 1. 4大奏法メカニズムカード */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .mech-card {
+      background: var(--bg-card-inner);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mech-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .badge-blow {
+      background: rgba(66, 153, 225, 0.2);
+      color: var(--accent-blue);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .badge-draw {
+      background: rgba(72, 187, 120, 0.2);
+      color: var(--accent-green);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .badge-bend {
+      background: rgba(236, 201, 75, 0.2);
+      color: var(--accent-gold);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .badge-over {
+      background: rgba(245, 101, 101, 0.2);
+      color: var(--accent-red);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .svg-box {
+      background: #12141f;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid #2a2f45;
+    }
+
+    .mech-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* 2. 10ホールズ音配列マップ (Key C) */
+    .harp-map-wrapper {
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .harp-grid {
+      display: grid;
+      grid-template-columns: 90px repeat(10, minmax(72px, 1fr));
+      gap: 6px;
+      min-width: 840px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .harp-cell {
+      background: var(--bg-card-inner);
+      padding: 10px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .harp-label {
+      font-weight: bold;
+      color: var(--text-muted);
+      background: #151824;
+      font-size: 0.8rem;
+    }
+
+    .hole-header {
+      background: linear-gradient(180deg, #2d3748, #1a202c);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent-gold);
+    }
+
+    .cell-ob {
+      background: rgba(245, 101, 101, 0.12);
+      border-color: rgba(245, 101, 101, 0.35);
+      color: #feb2b2;
+    }
+
+    .cell-bb {
+      background: rgba(66, 153, 225, 0.12);
+      border-color: rgba(66, 153, 225, 0.35);
+      color: #90cdf4;
+    }
+
+    .cell-blow {
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .cell-draw {
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .cell-db {
+      background: rgba(72, 187, 120, 0.12);
+      border-color: rgba(72, 187, 120, 0.35);
+      color: #9ae6b4;
+    }
+
+    .cell-od {
+      background: rgba(237, 137, 54, 0.12);
+      border-color: rgba(237, 137, 54, 0.35);
+      color: #fbd38d;
+    }
+
+    .sub-hz {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+
+    /* 3. メーカー機種・音律比較テーブル */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 700px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: #151824;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mat-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* 4. 音響解析・信号処理パイプライン */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .pipe-step {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .pipe-step-num {
+      font-size: 0.75rem;
+      color: var(--accent-blue);
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .pipe-step h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .pipe-step p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 20px;
+      padding-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="tag">ACOUSTIC PHYSICS & HARMONICA ANALYSIS</div>
+      <h1>ブルースハープ音響物理・奏法メカニズム調査レポート</h1>
+      <p class="subtitle">
+        10ホールズ・ハーモニカ（ダイアトニック）における2枚リードの非対称構造、ベンド・オーバーベンドの流体力学的挙動、および主要メーカー別の調律・材質特性の分析まとめ
+      </p>
+    </header>
+
+    <!-- SECTION 1: 4大奏法と2枚リードの物理メカニズム -->
+    <section>
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>2枚リードの非対称構造と4大奏法の物理メカニズム</h2>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
+        ブルースハープの1つの穴（チャンバー）には、プレート内側に取り付けられた<strong>ブローリード</strong>と、外側に取り付けられた<strong>ドローリード</strong>の2枚が向かい合って配置されています。気流の方向と2枚の固有振動数の上下関係によって、以下の4つの物理挙動が発生します。
+      </p>
+
+      <div class="grid-2">
+        <!-- 通常ブロー -->
+        <div class="mech-card">
+          <div class="mech-title">
+            <span>① 通常ブロー (Blow)</span>
+            <span class="badge-blow">吹き込み気流 ➔</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 320 110" width="100%" height="110">
+              <!-- Plates -->
+              <rect x="0" y="25" width="70" height="6" fill="#4a5568"/>
+              <rect x="270" y="25" width="50" height="6" fill="#4a5568"/>
+              <rect x="0" y="80" width="70" height="6" fill="#4a5568"/>
+              <rect x="270" y="80" width="50" height="6" fill="#4a5568"/>
+              <!-- Airflow -->
+              <path d="M 20 55 L 290 55" stroke="#4299e1" stroke-width="2" stroke-dasharray="6,4"/>
+              <polygon points="295,55 285,50 285,60" fill="#4299e1"/>
+              <!-- Blow Reed (Vibrating) -->
+              <path d="M 65 28 Q 165 10 265 12" stroke="#ecc94b" stroke-width="3" fill="none"/>
+              <path d="M 65 28 Q 165 45 265 44" stroke="#ecc94b" stroke-width="3" stroke-dasharray="3,3" fill="none"/>
+              <!-- Draw Reed (Slightly pushed) -->
+              <path d="M 65 83 Q 165 88 265 92" stroke="#718096" stroke-width="3" fill="none"/>
+              <text x="80" y="16" fill="#ecc94b" font-size="10" font-weight="bold">ブローリード：固有振動数で大きく振動</text>
+              <text x="80" y="104" fill="#94a3b8" font-size="10">ドローリード：息圧で外へわずかに押し開かれる</text>
+            </svg>
+          </div>
+          <p class="mech-desc">
+            息を吹き込むと、空気の流れに巻き込まれる形で<strong>ブローリード</strong>がスリットを通過しながら固有振動数で大きく振動します。ドローリードは外向きにわずかに押されるだけで発音しません。
+          </p>
+        </div>
+
+        <!-- 通常ドロー -->
+        <div class="mech-card">
+          <div class="mech-title">
+            <span>② 通常ドロー (Draw)</span>
+            <span class="badge-draw">⬅ 吸い込み気流</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 320 110" width="100%" height="110">
+              <rect x="0" y="25" width="70" height="6" fill="#4a5568"/>
+              <rect x="270" y="25" width="50" height="6" fill="#4a5568"/>
+              <rect x="0" y="80" width="70" height="6" fill="#4a5568"/>
+              <rect x="270" y="80" width="50" height="6" fill="#4a5568"/>
+              <!-- Airflow -->
+              <path d="M 295 55 L 25 55" stroke="#48bb78" stroke-width="2" stroke-dasharray="6,4"/>
+              <polygon points="20,55 30,50 30,60" fill="#48bb78"/>
+              <!-- Blow Reed -->
+              <path d="M 65 28 Q 165 22 265 18" stroke="#718096" stroke-width="3" fill="none"/>
+              <!-- Draw Reed (Vibrating) -->
+              <path d="M 65 83 Q 165 65 265 66" stroke="#ecc94b" stroke-width="3" fill="none"/>
+              <path d="M 65 83 Q 165 100 265 98" stroke="#ecc94b" stroke-width="3" stroke-dasharray="3,3" fill="none"/>
+              <text x="80" y="16" fill="#94a3b8" font-size="10">ブローリード：負圧で内へわずかに引かれる</text>
+              <text x="80" y="106" fill="#ecc94b" font-size="10" font-weight="bold">ドローリード：固有振動数で大きく振動</text>
+            </svg>
+          </div>
+          <p class="mech-desc">
+            息を吸い込むと、チャンバー内の負圧により<strong>ドローリード</strong>が内側に引き込まれてスリットを通過し、固有振動数で大きく振動します。
+          </p>
+        </div>
+
+        <!-- ベンド -->
+        <div class="mech-card">
+          <div class="mech-title">
+            <span>③ ベンド (Draw / Blow Bend)</span>
+            <span class="badge-bend">2枚リード逆位相共鳴</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 320 110" width="100%" height="110">
+              <rect x="0" y="25" width="70" height="6" fill="#4a5568"/>
+              <rect x="270" y="25" width="50" height="6" fill="#4a5568"/>
+              <rect x="0" y="80" width="70" height="6" fill="#4a5568"/>
+              <rect x="270" y="80" width="50" height="6" fill="#4a5568"/>
+              <path d="M 295 55 L 25 55" stroke="#ecc94b" stroke-width="2" stroke-dasharray="4,4"/>
+              <!-- Both Reeds Resonating -->
+              <path d="M 65 28 Q 165 42 265 40" stroke="#4299e1" stroke-width="3" fill="none"/>
+              <path d="M 65 83 Q 165 68 265 70" stroke="#48bb78" stroke-width="3" fill="none"/>
+              <text x="75" y="16" fill="#90cdf4" font-size="10" font-weight="bold">低い方のリードが共鳴に参加（主役交代）</text>
+              <text x="75" y="106" fill="#9ae6b4" font-size="10">2枚の間の周波数帯へ連続的にピッチ低下</text>
+            </svg>
+          </div>
+          <p class="mech-desc">
+            口腔内の共鳴周波数を下げると、本来のリード（高い音）と反対側のリード（低い音）が<strong>逆位相で同時に共鳴振動</strong>を始め、2枚の固有振動数の中間領域へとピッチが連続的に下降します。
+          </p>
+        </div>
+
+        <!-- オーバーブロー / オーバードロー -->
+        <div class="mech-card">
+          <div class="mech-title">
+            <span>④ オーバーブロー / オーバードロー</span>
+            <span class="badge-over">ロック＆強制振動</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 320 110" width="100%" height="110">
+              <rect x="0" y="25" width="70" height="6" fill="#4a5568"/>
+              <rect x="270" y="25" width="50" height="6" fill="#4a5568"/>
+              <rect x="0" y="80" width="70" height="6" fill="#4a5568"/>
+              <rect x="270" y="80" width="50" height="6" fill="#4a5568"/>
+              <!-- Locked Blow Reed -->
+              <path d="M 65 28 L 265 28" stroke="#f56565" stroke-width="4"/>
+              <!-- Forced Draw Reed -->
+              <path d="M 65 83 Q 165 98 265 102" stroke="#ecc94b" stroke-width="3" fill="none"/>
+              <path d="M 65 83 Q 165 86 265 86" stroke="#ecc94b" stroke-width="2" stroke-dasharray="3,3" fill="none"/>
+              <text x="75" y="16" fill="#fc8181" font-size="10" font-weight="bold">🔒 本来のリードがスリット内でロック（停止）</text>
+              <text x="75" y="106" fill="#ecc94b" font-size="10" font-weight="bold">反対側リードが外へ押し開かれ半音上で振動</text>
+            </svg>
+          </div>
+          <p class="mech-desc">
+            1〜6番穴で強い息圧を吹き込むとブローリードがスリットに押し込まれて<strong>完全に停止（ロック）</strong>し、行き場を失った空気がドローリードを外側へ押し広げて振動させることで、ドロー音より半音高い音が発生します（7〜10番穴では吸気で逆の現象が起きます）。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 10ホールズ音配列と出せる全音域マップ -->
+    <section>
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>10ホールズ全音域・ベンド・オーバーベンド構造マップ（Key: C / A4=442Hz基準）</h2>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px;">
+        <strong>1〜6番穴</strong>は「ドロー音 ＞ ブロー音」、<strong>7〜10番穴</strong>は「ブロー音 ＞ ドロー音」と音程の上下関係が逆転しています。このため、ベンド（音を下げる）とオーバーベンド（半音上を出す）の方向が6番と7番の間で切り替わります。
+      </p>
+
+      <div class="harp-map-wrapper">
+        <div class="harp-grid">
+          <!-- Row 1: Overblow -->
+          <div class="harp-cell harp-label">オーバーブロー<br><span class="sub-hz">(吹き・半音上)</span></div>
+          <div class="harp-cell cell-ob"><strong>Eb4</strong><span class="sub-hz">313Hz</span></div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell cell-ob"><strong>Eb5</strong><span class="sub-hz">625Hz</span></div>
+          <div class="harp-cell cell-ob"><strong>Gb5</strong><span class="sub-hz">743Hz</span></div>
+          <div class="harp-cell cell-ob"><strong>Bb5</strong><span class="sub-hz">936Hz</span></div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+
+          <!-- Row 2: Blow Bend -->
+          <div class="harp-cell harp-label">ブローベンド<br><span class="sub-hz">(吹き・下げ)</span></div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell cell-bb"><strong>B5</strong><span class="sub-hz">992Hz</span></div>
+          <div class="harp-cell cell-bb"><strong>Eb6</strong><span class="sub-hz">1250Hz</span></div>
+          <div class="harp-cell cell-bb"><strong>Gb6</strong><span class="sub-hz">1487Hz</span></div>
+          <div class="harp-cell cell-bb"><strong>B6 / Bb6</strong><span class="sub-hz">1984/1873Hz</span></div>
+
+          <!-- Row 3: Normal Blow -->
+          <div class="harp-cell harp-label" style="color:var(--accent-blue);">通常ブロー<br><span class="sub-hz">(Blow)</span></div>
+          <div class="harp-cell cell-blow">C4<span class="sub-hz">263Hz</span></div>
+          <div class="harp-cell cell-blow">E4<span class="sub-hz">331Hz</span></div>
+          <div class="harp-cell cell-blow">G4<span class="sub-hz">394Hz</span></div>
+          <div class="harp-cell cell-blow">C5<span class="sub-hz">526Hz</span></div>
+          <div class="harp-cell cell-blow">E5<span class="sub-hz">662Hz</span></div>
+          <div class="harp-cell cell-blow">G5<span class="sub-hz">788Hz</span></div>
+          <div class="harp-cell cell-blow">C6<span class="sub-hz">1051Hz</span></div>
+          <div class="harp-cell cell-blow">E6<span class="sub-hz">1325Hz</span></div>
+          <div class="harp-cell cell-blow">G6<span class="sub-hz">1575Hz</span></div>
+          <div class="harp-cell cell-blow">C7<span class="sub-hz">2102Hz</span></div>
+
+          <!-- Row 4: Hole Number -->
+          <div class="harp-cell hole-header">HOLE</div>
+          <div class="harp-cell hole-header">1</div>
+          <div class="harp-cell hole-header">2</div>
+          <div class="harp-cell hole-header">3</div>
+          <div class="harp-cell hole-header">4</div>
+          <div class="harp-cell hole-header">5</div>
+          <div class="harp-cell hole-header">6</div>
+          <div class="harp-cell hole-header">7</div>
+          <div class="harp-cell hole-header">8</div>
+          <div class="harp-cell hole-header">9</div>
+          <div class="harp-cell hole-header">10</div>
+
+          <!-- Row 5: Normal Draw -->
+          <div class="harp-cell harp-label" style="color:var(--accent-green);">通常ドロー<br><span class="sub-hz">(Draw)</span></div>
+          <div class="harp-cell cell-draw">D4<span class="sub-hz">295Hz</span></div>
+          <div class="harp-cell cell-draw">G4<span class="sub-hz">394Hz</span></div>
+          <div class="harp-cell cell-draw">B4<span class="sub-hz">496Hz</span></div>
+          <div class="harp-cell cell-draw">D5<span class="sub-hz">590Hz</span></div>
+          <div class="harp-cell cell-draw">F5<span class="sub-hz">702Hz</span></div>
+          <div class="harp-cell cell-draw">A5<span class="sub-hz">884Hz</span></div>
+          <div class="harp-cell cell-draw">B5<span class="sub-hz">992Hz</span></div>
+          <div class="harp-cell cell-draw">D6<span class="sub-hz">1180Hz</span></div>
+          <div class="harp-cell cell-draw">F6<span class="sub-hz">1403Hz</span></div>
+          <div class="harp-cell cell-draw">A6<span class="sub-hz">1768Hz</span></div>
+
+          <!-- Row 6: Draw Bend -->
+          <div class="harp-cell harp-label">ドローベンド<br><span class="sub-hz">(吸い・下げ)</span></div>
+          <div class="harp-cell cell-db"><strong>Db4</strong><span class="sub-hz">278Hz</span></div>
+          <div class="harp-cell cell-db"><strong>Gb4 / F4</strong><span class="sub-hz">372/351Hz</span></div>
+          <div class="harp-cell cell-db"><strong>Bb4 / A4 / Ab4</strong><span class="sub-hz">468/442/417Hz</span></div>
+          <div class="harp-cell cell-db"><strong>Db5</strong><span class="sub-hz">557Hz</span></div>
+          <div class="harp-cell cell-db"><strong>E5 (微音)</strong><span class="sub-hz">662Hz</span></div>
+          <div class="harp-cell cell-db"><strong>Ab5</strong><span class="sub-hz">834Hz</span></div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+
+          <!-- Row 7: Overdraw -->
+          <div class="harp-cell harp-label">オーバードロー<br><span class="sub-hz">(吸い・半音上)</span></div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell cell-od"><strong>Db6</strong><span class="sub-hz">1114Hz</span></div>
+          <div class="harp-cell" style="opacity:0.35;">—</div>
+          <div class="harp-cell cell-od"><strong>Ab6</strong><span class="sub-hz">1669Hz</span></div>
+          <div class="harp-cell cell-od"><strong>Db7</strong><span class="sub-hz">2227Hz</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: メーカー・機種別の調律＆リード材質比較 -->
+    <section>
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>主要メーカー・機種別の調律（音律）とリード物理特性の比較</h2>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px;">
+        ブルースハープは和音（コード）の響きを美しくするために、あえて平均律から数セント〜14セントずらした<strong>純正律・コンプロマイズド調律</strong>が採用されています。また、リードの金属材質によって剛性（しなり方）やレスポンスが異なります。
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>メーカー / モデル名</th>
+              <th>基準ピッチ</th>
+              <th>調律システム（音律）</th>
+              <th>長3度・7度のセント補正傾向</th>
+              <th>リード材質と物理特性</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HOHNER Special 20</strong></td>
+              <td>A4 = 443Hz</td>
+              <td>コンプロマイズド調律</td>
+              <td>2・5・8番ブローを -7 cent<br>3番ドローを -5 cent</td>
+              <td><span class="mat-dot" style="background:#ecc94b;"></span><strong>ブラス（真鍮）</strong>：標準的な柔軟性と温かみのある倍音</td>
+            </tr>
+            <tr>
+              <td><strong>HOHNER Marine Band 1896</strong></td>
+              <td>A4 = 443Hz</td>
+              <td>19限界純正律 (Just)</td>
+              <td>長3度音程を -14 cent<br>（和音のうなりを完全に消す設計）</td>
+              <td><span class="mat-dot" style="background:#ecc94b;"></span><strong>ブラス（真鍮）</strong>：伝統的な木製ボディとの共鳴</td>
+            </tr>
+            <tr>
+              <td><strong>HOHNER Golden Melody</strong></td>
+              <td>A4 = 443Hz</td>
+              <td>平均律 (Equal)</td>
+              <td>全ホール 0 cent<br>（単音メロディ・ジャズ向き）</td>
+              <td><span class="mat-dot" style="background:#ecc94b;"></span><strong>ブラス（真鍮）</strong>：ソロプレイで音程が均一</td>
+            </tr>
+            <tr>
+              <td><strong>HOHNER Crossover</strong></td>
+              <td>A4 = 443Hz</td>
+              <td>コンプロマイズド調律</td>
+              <td>現代的なモダン・コンプロマイズド<br>（-4 〜 -6 cent の穏やかな補正）</td>
+              <td><span class="mat-dot" style="background:#ecc94b;"></span><strong>ブラス（真鍮）</strong>：竹製ボディによる高い気密性と応答性</td>
+            </tr>
+            <tr>
+              <td><strong>SUZUKI MANJI (M-20)</strong></td>
+              <td>A4 = 442Hz</td>
+              <td>コンプロマイズド調律</td>
+              <td>和音と単音のバランス重視<br>（-6 〜 -8 cent 補正）</td>
+              <td><span class="mat-dot" style="background:#ed8936;"></span><strong>リン青銅</strong>：真鍮よりやや硬く、鋭い立ち上がりと耐久性</td>
+            </tr>
+            <tr>
+              <td><strong>SUZUKI OLIVE (C-20)</strong></td>
+              <td>A4 = 442Hz</td>
+              <td>平均律寄り調律</td>
+              <td>補正幅が極めて小さい<br>（-2 〜 -3 cent）</td>
+              <td><span class="mat-dot" style="background:#ed8936;"></span><strong>リン青銅</strong>：ポップスやメロディ演奏に適したクリアな音質</td>
+            </tr>
+            <tr>
+              <td><strong>TOMBO Lee Oskar</strong></td>
+              <td>A4 = 442Hz</td>
+              <td>コンプロマイズド調律</td>
+              <td>日本の基準ピッチ442Hz設計<br>（-5 〜 -7 cent 補正）</td>
+              <td><span class="mat-dot" style="background:#ecc94b;"></span><strong>ブラス（真鍮）</strong>：幅広いリード形状でベンドが容易</td>
+            </tr>
+            <tr>
+              <td><strong>SEYDEL 1847 Classic</strong></td>
+              <td>A4 = 442Hz</td>
+              <td>コンプロマイズド調律</td>
+              <td>-5 〜 -7 cent 補正</td>
+              <td><span class="mat-dot" style="background:#e2e8f0;"></span><strong>ステンレススチール</strong>：高剛性・高耐久で直線的に大きく振幅</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: リアルタイム音響解析の設計要件 -->
+    <section>
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>リアルタイム音響解析の課題と信号処理設計</h2>
+      </div>
+      <div class="pipeline">
+        <div class="pipe-step">
+          <div class="pipe-step-num">STEP 01 / INPUT</div>
+          <h3>生音のダイレクト取得</h3>
+          <p>通話用のノイズ抑制（Noise Suppression）やエコーキャンセルが有効だと、ハーモニカの持続音やベンドの連続変化がノイズと誤認されて消去されるため、これらを無効化して生波形を取得します。</p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-step-num">STEP 02 / PITCH</div>
+          <h3>自己相関法による基本周波数検出</h3>
+          <p>金属リードは強い倍音を含むため、単純なFFT（ピーク検出）では2倍音・3倍音を誤検出しがちです。時間領域での波形の周期性を測る<strong>自己相関法（Autocorrelation）</strong>を採用しています。</p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-step-num">STEP 03 / GUARD</div>
+          <h3>帯域制限による倍音ガード</h3>
+          <p>1〜3番穴などの低音域でオクターブ上の倍音へ飛び移る現象（オクターブエラー）を防ぐため、選択された穴とキーで物理的に鳴り得る周波数レンジに探索範囲を絞り込みます。</p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-step-num">STEP 04 / MOBILE</div>
+          <h3>モバイル端末のゲイン・HTTPS制約</h3>
+          <p>スマホの通話マイクは楽器音に対して入力レベルが低くなりやすいためGainNodeで信号を増幅し、iOS Safari等のセキュリティ要件（HTTPS必須・AudioContextのresume）に対応しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Blues Harp Reed Simulator — Initial Research & Acoustic Analysis Infographic
+    </footer>
+  </div>
+</body>
+</html>
