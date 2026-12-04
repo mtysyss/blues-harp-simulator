@@ -1,5 +1,5 @@
 /**
- * Web Audio API を用いたマイク入力・基本周波数（ピッチ）検出クラス（Phase 4: 倍音ガード・感度調整対応）
+ * Web Audio API を用いたマイク入力・基本周波数（ピッチ）検出クラス（モバイル高感度・安定化版）
  */
 class AudioAnalyzer {
   constructor() {
@@ -8,22 +8,20 @@ class AudioAnalyzer {
     this.mediaStream = null;
     this.buffer = null;
     this.isRunning = false;
-    this.noiseThreshold = 0.015; // ノイズゲートしきい値 (RMS)
+    // スマホマイクの小さな入力も拾えるよう初期しきい値を0.004(0.4%)に緩和
+    this.noiseThreshold = 0.004;
 
-    // 倍音誤認識防止用の探索周波数レンジ（デフォルトは全帯域）
+    // 倍音誤認識防止用の探索周波数レンジ
     this.minTargetFreq = 120;
     this.maxTargetFreq = 2800;
   }
 
   setNoiseThreshold(val) {
-    this.noiseThreshold = Number(val);
+    // UIスライダー(0.5%〜8.0%)の値をスマホ向けにスケーリング
+    this.noiseThreshold = Number(val) * 0.3;
   }
 
-  /**
-   * 選択中の穴とキーに応じた「あり得る周波数範囲」をセットしてオクターブ誤認識を防止
-   */
   setExpectedFreqRange(minFreq, maxFreq) {
-    // 余裕を持たせて下限0.82倍〜上限1.22倍の範囲に限定
     this.minTargetFreq = Math.max(80, minFreq * 0.82);
     this.maxTargetFreq = Math.min(3500, maxFreq * 1.22);
   }
@@ -31,7 +29,6 @@ class AudioAnalyzer {
   async start() {
     if (this.isRunning) return;
 
-    // HTTPS / localhost 以外（http://192.168... 等）で開かれた場合の事前ガード
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       throw new Error(
         "現在の接続（HTTP）ではブラウザのセキュリティ制限によりマイクを使用できません。\n" +
@@ -39,11 +36,11 @@ class AudioAnalyzer {
       );
     }
 
+    // スマホ端末で入力レベルが極端に小さくなるのを防ぐため autoGainControl はブラウザ標準に任せる
     this.mediaStream = await navigator.mediaDevices.getUserMedia({
       audio: {
         echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false
+        noiseSuppression: false
       }
     });
 
@@ -53,11 +50,16 @@ class AudioAnalyzer {
     }
     const source = this.audioCtx.createMediaStreamSource(this.mediaStream);
 
+    // 入力信号を増幅するGainNodeを挟んでスマホマイクの感度不足を補う
+    const gainNode = this.audioCtx.createGain();
+    gainNode.gain.value = 2.5;
+
     this.analyser = this.audioCtx.createAnalyser();
     this.analyser.fftSize = 2048;
     this.buffer = new Float32Array(this.analyser.fftSize);
 
-    source.connect(this.analyser);
+    source.connect(gainNode);
+    gainNode.connect(this.analyser);
     this.isRunning = true;
   }
 
@@ -91,7 +93,8 @@ class AudioAnalyzer {
     }
 
     const frequency = this._autoCorrelate(this.buffer, this.audioCtx.sampleRate);
-    const normalizedVolume = Math.min(1.0, (rms - this.noiseThreshold) / 0.22);
+    // スマホ入力でも振幅が大きく見えるよう正規化係数を調整
+    const normalizedVolume = Math.min(1.0, (rms - this.noiseThreshold) / 0.12);
 
     return {
       frequency: frequency > 0 ? frequency : 0,
@@ -107,7 +110,6 @@ class AudioAnalyzer {
     let foundGoodCorrelation = false;
     const correlations = new Array(maxSamples);
 
-    // ターゲット帯域に探索範囲を絞り込むことで、2倍音・3倍音への飛び移りを防止
     const minOffset = Math.max(2, Math.floor(sampleRate / this.maxTargetFreq));
     const maxOffset = Math.min(maxSamples - 1, Math.ceil(sampleRate / this.minTargetFreq));
 
@@ -120,7 +122,8 @@ class AudioAnalyzer {
       correlation = 1 - (correlation / maxSamples);
       correlations[offset] = correlation;
 
-      if (correlation > 0.88 && correlation > lastCorrelation) {
+      // スマホの環境音混入を考慮し、検出のしきい値を 0.88 -> 0.72 に緩和
+      if (correlation > 0.72 && correlation > lastCorrelation) {
         foundGoodCorrelation = true;
         if (correlation > bestCorrelation) {
           bestCorrelation = correlation;
@@ -133,7 +136,7 @@ class AudioAnalyzer {
       lastCorrelation = correlation;
     }
 
-    if (bestCorrelation > 0.90 && bestOffset !== -1) {
+    if (bestCorrelation > 0.75 && bestOffset !== -1) {
       return sampleRate / bestOffset;
     }
     return -1;
