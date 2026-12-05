@@ -41,6 +41,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const dispFreq = document.getElementById("disp-freq");
   const dispLevel = document.getElementById("disp-level");
 
+  const ICON_MIC_ON = `
+    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+      <line x1="12" y1="19" x2="12" y2="23"></line>
+      <line x1="8" y1="23" x2="16" y2="23"></line>
+    </svg>
+    <span>マイク入力を開始</span>`;
+
+  const ICON_MIC_STOP = `
+    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+      <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+    </svg>
+    <span>マイク入力を停止</span>`;
+	
   // 機種プリセット選択肢の初期化
   Object.entries(HARP_PRESETS).forEach(([key, preset]) => {
     const opt = document.createElement("option");
@@ -190,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!analyzer.isRunning) {
       try {
         await analyzer.start();
-        btnMicToggle.textContent = "⏹ マイク入力を停止";
+        btnMicToggle.innerHTML = ICON_MIC_STOP;
         btnMicToggle.classList.add("active");
         chkManualMode.checked = false;
         manualControls.classList.add("hidden");
@@ -199,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } else {
       analyzer.stop();
-      btnMicToggle.textContent = "🎤 マイク入力を開始";
+      btnMicToggle.innerHTML = ICON_MIC_ON;
       btnMicToggle.classList.remove("active");
     }
   });
@@ -208,7 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.checked) {
       if (analyzer.isRunning) {
         analyzer.stop();
-        btnMicToggle.textContent = "🎤 マイク入力を開始";
+        btnMicToggle.innerHTML = ICON_MIC_ON;
         btnMicToggle.classList.remove("active");
       }
       manualControls.classList.remove("hidden");
