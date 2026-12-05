@@ -83,7 +83,7 @@
     .subtitle {
       color: var(--text-muted);
       font-size: 1rem;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
     }
 
@@ -190,6 +190,81 @@
 
     .mech-desc {
       font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* オーバーブロー制御変数サブボックス */
+    .control-vars-box {
+      margin-top: 24px;
+      background: linear-gradient(180deg, rgba(245, 101, 101, 0.08) 0%, rgba(26, 29, 45, 0.6) 100%);
+      border: 1px solid rgba(245, 101, 101, 0.35);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .control-vars-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .control-vars-header h3 {
+      font-size: 1.1rem;
+      color: #feb2b2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .var-card {
+      background: #151824;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .var-rank {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .rank-1 {
+      background: rgba(236, 201, 75, 0.2);
+      color: var(--accent-gold);
+    }
+
+    .rank-2 {
+      background: rgba(66, 153, 225, 0.2);
+      color: var(--accent-blue);
+    }
+
+    .rank-3 {
+      background: rgba(160, 174, 192, 0.2);
+      color: #cbd5e0;
+    }
+
+    .var-card h4 {
+      font-size: 0.98rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .var-card p {
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
@@ -370,7 +445,7 @@
         <h2>2枚リードの非対称構造と4大奏法の物理メカニズム</h2>
       </div>
       <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
-        ブルースハープの1つの穴（チャンバー）には、プレート内側に取り付けられた<strong>ブローリード</strong>と、外側に取り付けられた<strong>ドローリード</strong>の2枚が向かい合って配置されています。気流の方向と2枚の固有振動数の上下関係によって、以下の4つの物理挙動が発生します。
+        ブルースハープの1つの穴（チャンバー）は<strong>左端（口元側）が開口し、右端（コーム奥壁）が閉じた袋小路構造</strong>になっており、天井側（内側）に取り付けられた<strong>ブローリード</strong>と、床側（外側）に取り付けられた<strong>ドローリード</strong>の2枚が向かい合っています。空気は必ず「口元 ⇄ リードとスリットの隙間 ⇄ 上下の外気空間」のルートで出入りします。
       </p>
 
       <div class="grid-2">
@@ -378,29 +453,30 @@
         <div class="mech-card">
           <div class="mech-title">
             <span>① 通常ブロー (Blow)</span>
-            <span class="badge-blow">吹き込み気流 ➔</span>
+            <span class="badge-blow">口元 → 上スリット → 外気</span>
           </div>
           <div class="svg-box">
             <svg viewBox="0 0 320 110" width="100%" height="110">
-              <!-- Plates -->
-              <rect x="0" y="25" width="70" height="6" fill="#4a5568"/>
-              <rect x="270" y="25" width="50" height="6" fill="#4a5568"/>
-              <rect x="0" y="80" width="70" height="6" fill="#4a5568"/>
-              <rect x="270" y="80" width="50" height="6" fill="#4a5568"/>
-              <!-- Airflow -->
-              <path d="M 20 55 L 290 55" stroke="#4299e1" stroke-width="2" stroke-dasharray="6,4"/>
-              <polygon points="295,55 285,50 285,60" fill="#4299e1"/>
+              <!-- Plates & Closed Back Wall -->
+              <rect x="20" y="25" width="50" height="6" fill="#4a5568"/>
+              <rect x="265" y="25" width="35" height="6" fill="#4a5568"/>
+              <rect x="20" y="80" width="50" height="6" fill="#4a5568"/>
+              <rect x="265" y="80" width="35" height="6" fill="#4a5568"/>
+              <rect x="292" y="25" width="8" height="61" fill="#718096"/>
+              <!-- Airflow (Mouth -> Upper Slit -> Outside) -->
+              <path d="M 10 55 Q 130 55 175 10" stroke="#4299e1" stroke-width="2" stroke-dasharray="5,3" fill="none"/>
+              <polygon points="178,6 168,11 175,16" fill="#4299e1"/>
               <!-- Blow Reed (Vibrating) -->
               <path d="M 65 28 Q 165 10 265 12" stroke="#ecc94b" stroke-width="3" fill="none"/>
               <path d="M 65 28 Q 165 45 265 44" stroke="#ecc94b" stroke-width="3" stroke-dasharray="3,3" fill="none"/>
               <!-- Draw Reed (Slightly pushed) -->
               <path d="M 65 83 Q 165 88 265 92" stroke="#718096" stroke-width="3" fill="none"/>
-              <text x="80" y="16" fill="#ecc94b" font-size="10" font-weight="bold">ブローリード：固有振動数で大きく振動</text>
-              <text x="80" y="104" fill="#94a3b8" font-size="10">ドローリード：息圧で外へわずかに押し開かれる</text>
+              <text x="190" y="18" fill="#ecc94b" font-size="9.5" font-weight="bold">上スリットから外気へ噴出</text>
+              <text x="65" y="104" fill="#94a3b8" font-size="9.5">ドローリード：息圧で外へわずかに押される</text>
             </svg>
           </div>
           <p class="mech-desc">
-            息を吹き込むと、空気の流れに巻き込まれる形で<strong>ブローリード</strong>がスリットを通過しながら固有振動数で大きく振動します。ドローリードは外向きにわずかに押されるだけで発音しません。
+            口元から吹き込まれた空気は奥の壁に突き当たり、<strong>ブローリード</strong>のスリットの隙間を抜けて上の外気側へ噴き出します。ベルヌーイ効果による負圧と弾性の繰り返しでブローリードが固有振動数で大きく振動します。
           </p>
         </div>
 
@@ -408,28 +484,30 @@
         <div class="mech-card">
           <div class="mech-title">
             <span>② 通常ドロー (Draw)</span>
-            <span class="badge-draw">⬅ 吸い込み気流</span>
+            <span class="badge-draw">外気 → 下スリット → 口元</span>
           </div>
           <div class="svg-box">
             <svg viewBox="0 0 320 110" width="100%" height="110">
-              <rect x="0" y="25" width="70" height="6" fill="#4a5568"/>
-              <rect x="270" y="25" width="50" height="6" fill="#4a5568"/>
-              <rect x="0" y="80" width="70" height="6" fill="#4a5568"/>
-              <rect x="270" y="80" width="50" height="6" fill="#4a5568"/>
-              <!-- Airflow -->
-              <path d="M 295 55 L 25 55" stroke="#48bb78" stroke-width="2" stroke-dasharray="6,4"/>
-              <polygon points="20,55 30,50 30,60" fill="#48bb78"/>
+              <!-- Plates & Closed Back Wall -->
+              <rect x="20" y="25" width="50" height="6" fill="#4a5568"/>
+              <rect x="265" y="25" width="35" height="6" fill="#4a5568"/>
+              <rect x="20" y="80" width="50" height="6" fill="#4a5568"/>
+              <rect x="265" y="80" width="35" height="6" fill="#4a5568"/>
+              <rect x="292" y="25" width="8" height="61" fill="#718096"/>
+              <!-- Airflow (Outside -> Lower Slit -> Mouth) -->
+              <path d="M 180 102 Q 135 55 15 55" stroke="#48bb78" stroke-width="2" stroke-dasharray="5,3" fill="none"/>
+              <polygon points="10,55 20,50 20,60" fill="#48bb78"/>
               <!-- Blow Reed -->
               <path d="M 65 28 Q 165 22 265 18" stroke="#718096" stroke-width="3" fill="none"/>
               <!-- Draw Reed (Vibrating) -->
               <path d="M 65 83 Q 165 65 265 66" stroke="#ecc94b" stroke-width="3" fill="none"/>
               <path d="M 65 83 Q 165 100 265 98" stroke="#ecc94b" stroke-width="3" stroke-dasharray="3,3" fill="none"/>
-              <text x="80" y="16" fill="#94a3b8" font-size="10">ブローリード：負圧で内へわずかに引かれる</text>
-              <text x="80" y="106" fill="#ecc94b" font-size="10" font-weight="bold">ドローリード：固有振動数で大きく振動</text>
+              <text x="65" y="16" fill="#94a3b8" font-size="9.5">ブローリード：負圧で内へわずかに引かれる</text>
+              <text x="190" y="105" fill="#ecc94b" font-size="9.5" font-weight="bold">下スリットから吸い込み</text>
             </svg>
           </div>
           <p class="mech-desc">
-            息を吸い込むと、チャンバー内の負圧により<strong>ドローリード</strong>が内側に引き込まれてスリットを通過し、固有振動数で大きく振動します。
+            息を吸い込むと、下の外気側から<strong>ドローリード</strong>のスリットを通ってチャンバー内へ空気が流入し、口元へ流れ出ます。この気流に引き込まれる形でドローリードが固有振動数で大きく振動します。
           </p>
         </div>
 
@@ -441,20 +519,21 @@
           </div>
           <div class="svg-box">
             <svg viewBox="0 0 320 110" width="100%" height="110">
-              <rect x="0" y="25" width="70" height="6" fill="#4a5568"/>
-              <rect x="270" y="25" width="50" height="6" fill="#4a5568"/>
-              <rect x="0" y="80" width="70" height="6" fill="#4a5568"/>
-              <rect x="270" y="80" width="50" height="6" fill="#4a5568"/>
-              <path d="M 295 55 L 25 55" stroke="#ecc94b" stroke-width="2" stroke-dasharray="4,4"/>
+              <rect x="20" y="25" width="50" height="6" fill="#4a5568"/>
+              <rect x="265" y="25" width="35" height="6" fill="#4a5568"/>
+              <rect x="20" y="80" width="50" height="6" fill="#4a5568"/>
+              <rect x="265" y="80" width="35" height="6" fill="#4a5568"/>
+              <rect x="292" y="25" width="8" height="61" fill="#718096"/>
+              <path d="M 180 100 Q 135 55 15 55" stroke="#ecc94b" stroke-width="2" stroke-dasharray="4,4" fill="none"/>
               <!-- Both Reeds Resonating -->
               <path d="M 65 28 Q 165 42 265 40" stroke="#4299e1" stroke-width="3" fill="none"/>
               <path d="M 65 83 Q 165 68 265 70" stroke="#48bb78" stroke-width="3" fill="none"/>
-              <text x="75" y="16" fill="#90cdf4" font-size="10" font-weight="bold">低い方のリードが共鳴に参加（主役交代）</text>
-              <text x="75" y="106" fill="#9ae6b4" font-size="10">2枚の間の周波数帯へ連続的にピッチ低下</text>
+              <text x="65" y="16" fill="#90cdf4" font-size="9.5" font-weight="bold">低い方のリードが共鳴に参加（主役交代）</text>
+              <text x="65" y="106" fill="#9ae6b4" font-size="9.5">2枚の間の周波数帯へ連続的にピッチ低下</text>
             </svg>
           </div>
           <p class="mech-desc">
-            口腔内の共鳴周波数を下げると、本来のリード（高い音）と反対側のリード（低い音）が<strong>逆位相で同時に共鳴振動</strong>を始め、2枚の固有振動数の中間領域へとピッチが連続的に下降します。
+            舌の奥を下げて口腔内の共鳴周波数を低くすると、本来のリード（高い音）と反対側のリード（低い音）が<strong>逆位相で同時に共鳴振動</strong>を始め、2枚の固有振動数の中間領域へとピッチが連続的に下降します。
           </p>
         </div>
 
@@ -462,26 +541,67 @@
         <div class="mech-card">
           <div class="mech-title">
             <span>④ オーバーブロー / オーバードロー</span>
-            <span class="badge-over">ロック＆強制振動</span>
+            <span class="badge-over">ロック＆反対側へ気流迂回</span>
           </div>
           <div class="svg-box">
             <svg viewBox="0 0 320 110" width="100%" height="110">
-              <rect x="0" y="25" width="70" height="6" fill="#4a5568"/>
-              <rect x="270" y="25" width="50" height="6" fill="#4a5568"/>
-              <rect x="0" y="80" width="70" height="6" fill="#4a5568"/>
-              <rect x="270" y="80" width="50" height="6" fill="#4a5568"/>
+              <rect x="20" y="25" width="50" height="6" fill="#4a5568"/>
+              <rect x="265" y="25" width="35" height="6" fill="#4a5568"/>
+              <rect x="20" y="80" width="50" height="6" fill="#4a5568"/>
+              <rect x="265" y="80" width="35" height="6" fill="#4a5568"/>
+              <rect x="292" y="25" width="8" height="61" fill="#718096"/>
+              <!-- Airflow deflected to lower slit -->
+              <path d="M 10 55 Q 130 55 180 102" stroke="#4299e1" stroke-width="2" stroke-dasharray="5,3" fill="none"/>
+              <polygon points="183,106 173,101 180,96" fill="#4299e1"/>
               <!-- Locked Blow Reed -->
               <path d="M 65 28 L 265 28" stroke="#f56565" stroke-width="4"/>
               <!-- Forced Draw Reed -->
               <path d="M 65 83 Q 165 98 265 102" stroke="#ecc94b" stroke-width="3" fill="none"/>
               <path d="M 65 83 Q 165 86 265 86" stroke="#ecc94b" stroke-width="2" stroke-dasharray="3,3" fill="none"/>
-              <text x="75" y="16" fill="#fc8181" font-size="10" font-weight="bold">🔒 本来のリードがスリット内でロック（停止）</text>
-              <text x="75" y="106" fill="#ecc94b" font-size="10" font-weight="bold">反対側リードが外へ押し開かれ半音上で振動</text>
+              <text x="65" y="16" fill="#fc8181" font-size="9.5" font-weight="bold">🔒 上スリット閉塞（ロック）→ 気流が下へ迂回</text>
+              <text x="190" y="106" fill="#ecc94b" font-size="9.5" font-weight="bold">下リードが半音上で強制振動</text>
             </svg>
           </div>
           <p class="mech-desc">
-            1〜6番穴で強い息圧を吹き込むとブローリードがスリットに押し込まれて<strong>完全に停止（ロック）</strong>し、行き場を失った空気がドローリードを外側へ押し広げて振動させることで、ドロー音より半音高い音が発生します（7〜10番穴では吸気で逆の現象が起きます）。
+            1〜6番穴で<strong>口腔内を狭めて気道の共鳴周波数を高めつつ</strong>息を吹き込むと、ブローリードがスリットに押し込まれて<strong>完全にロック（閉塞）</strong>します。逃げ場を失った空気が下側のドローリードへ迂回し、外側へ押し広げる形で振動させることでドロー音より半音高い音が発生します。
           </p>
+        </div>
+      </div>
+
+      <!-- 追記：オーバーブローを切り替える3つの制御変数 -->
+      <div class="control-vars-box">
+        <div class="control-vars-header">
+          <h3>🔬 物理深掘り：通常ブローからオーバーブローへ切り替える「3つの制御変数」</h3>
+          <span class="badge-over">PHASE TRANSITION CONTROL</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-main);">
+          オーバーブローは単に「息圧（吹く強さ）を上げるだけ」では発生しません。力任せに吹くだけでは通常のブロー音が大きくなる（または音詰まりする）だけであり、以下の<strong>3つの制御変数（特に第1の口腔共鳴）の掛け合わせ</strong>によって状態が相転移します。
+        </p>
+
+        <div class="grid-3">
+          <div class="var-card">
+            <span class="var-rank rank-1">主制御変数（最重要）</span>
+            <h4>1. 口腔・声道の音響インピーダンス</h4>
+            <p>
+              舌の中央〜奥を持ち上げて気道を狭めることで、<strong>口の中の共鳴周波数（音響インピーダンス）を目標とする半音上の音程付近まで引き上げます</strong>。これにより通常のブローリードの振動エネルギーが気道側の圧力波と不整合を起こして減衰し、高い周波数で振動しようとするドローリード側へエネルギーが乗り移ります。
+            </p>
+          </div>
+
+          <div class="var-card">
+            <span class="var-rank rank-2">トリガー変数</span>
+            <h4>2. 息圧と流速（ベルヌーイ負圧ロック）</h4>
+            <p>
+              口腔の共鳴条件が整った状態で、狭めた気道から<strong>高速の空気ジェット（高い流速と息圧）</strong>を送り込むと、スリットを通過する際のベルヌーイ負圧と静圧差がブローリードをスリット内に押し込んで<strong>強制ロック（チョーク）</strong>します。行き場を失ったチャンバー内の高圧空気が、反対側のドローリードを外へ押し開いて励起します。
+            </p>
+          </div>
+
+          <div class="var-card">
+            <span class="var-rank rank-3">楽器側の閾値（固定変数）</span>
+            <h4>3. ギャップ（隙間）と気密性</h4>
+            <p>
+              リードとプレートの隙間（ギャップ）が広いと、息圧を上げても隙間から空気が逃げてしまい、ブローリードをロックさせるための圧力差が作れません。オーバーブロー用にギャップを狭く調整（エンボス加工等）すると、<strong>強い息圧をかけなくても口腔内の共鳴を変えるだけで軽くオーバーブローへ切り替わる</strong>ようになります。
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -706,7 +826,7 @@
     </section>
 
     <footer>
-      Blues Harp Reed Simulator — Initial Research & Acoustic Analysis Infographic
+      Blues Harp Reed Simulator — Acoustic Physics &amp; Overbend Control Analysis Infographic
     </footer>
   </div>
 </body>

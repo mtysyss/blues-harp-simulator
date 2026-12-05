@@ -480,3 +480,47 @@ input[type="range"]::-moz-range-thumb {
     width: 100%;
   }
 }
+
+.app-header {
+  width: 100%;
+  max-width: 820px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #363b4e;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.header-titles {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.header-titles h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.header-subtitle {
+  font-size: 0.75rem;
+  color: #ecc94b;
+  margin-top: 2px;
+}

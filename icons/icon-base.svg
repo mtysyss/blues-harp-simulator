@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- 背景（ダークネイビー＋真鍮枠） -->
+  <rect x="20" y="20" width="472" height="472" rx="110" fill="#1a1d2d" stroke="#b7791f" stroke-width="14"/>
+
+  <!-- 上プレート（ブロー側） -->
+  <rect x="82" y="154" width="348" height="36" rx="18" fill="#d69e2e"/>
+  <!-- 下プレート（ドロー側） -->
+  <rect x="82" y="322" width="348" height="36" rx="18" fill="#b7791f"/>
+
+  <!-- 振動するリード（黄金色のしなり曲線） -->
+  <path d="M 122 190 Q 260 194, 394 256" fill="none" stroke="#fefcbf" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- 固定リベット（左端の丸） -->
+  <circle cx="122" cy="190" r="20" fill="#ecc94b"/>
+
+  <!-- 気流・音波のライン -->
+  <path d="M 108 246 Q 180 226, 256 246 T 404 246" fill="none" stroke="#63b3ed" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 108 286 Q 180 266, 256 286 T 404 286" fill="none" stroke="#48bb78" stroke-width="11" stroke-linecap="round"/>
+</svg>

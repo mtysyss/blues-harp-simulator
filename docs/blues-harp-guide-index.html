@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blues Harp Reed Simulator 使い方・解説ガイド｜PCC開発 (www.pccpmdev.jp)</title>
+  <style>
+    :root {
+      --primary: #2c4c6e;
+      --primary-dark: #1d354f;
+      --harp-accent: #b7791f;
+      --harp-accent-dark: #975a16;
+      --harp-bg-soft: #fefcbf;
+      --blow-color: #2b6cb0;
+      --draw-color: #2f855a;
+      --over-color: #c53030;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #2b2f36;
+      --muted: #5f6672;
+      --border: #e1e5eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topbar a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .topbar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #2b261d 0%, #5a3e1b 55%, #8c5a19 100%);
+      color: #fff;
+      padding: 46px 20px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(254, 252, 191, 0.18);
+      color: #fefcbf;
+      border: 1px solid rgba(254, 252, 191, 0.45);
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.8rem;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      margin: 0 auto 24px;
+      max-width: 660px;
+      font-size: 0.96rem;
+      opacity: 0.93;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 99px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-launch {
+      background: #ecc94b;
+      color: #1a202c;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-launch:hover {
+      background: #f6e05e;
+      transform: translateY(-2px);
+    }
+
+    .btn-github {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-github:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Container & Cards */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 6px 18px rgba(29, 53, 79, 0.05);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-size: 1.3rem;
+      color: #1a202c;
+      border-bottom: 2px solid #f0ece1;
+      padding-bottom: 10px;
+    }
+
+    .step-num {
+      background: var(--harp-accent);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 4 Steps Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .step-box {
+      background: #faf9f5;
+      border: 1px solid #e9e2d0;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .step-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--harp-accent-dark);
+    }
+
+    .step-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Mechanism Visual Cards */
+    .mech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .mech-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fcfcfd;
+    }
+
+    .mech-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .b-blow { background: #ebf8ff; color: var(--blow-color); }
+    .b-draw { background: #f0fff4; color: var(--draw-color); }
+    .b-bend { background: #fefcbf; color: var(--harp-accent-dark); }
+    .b-over { background: #fff5f5; color: var(--over-color); }
+
+    .mech-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .mech-item p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Callout / Tips */
+    .tip-box {
+      background: #f4f7fa;
+      border-left: 4px solid var(--primary);
+      padding: 16px 18px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 16px;
+    }
+
+    .tip-box.warn {
+      background: #fffaf0;
+      border-left-color: var(--harp-accent);
+    }
+
+    .tip-box strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+      color: #1a202c;
+    }
+
+    .tip-box ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      color: #4a5568;
+    }
+
+    .tip-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Preset Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 580px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8f6f0;
+      color: var(--harp-accent-dark);
+      font-weight: 700;
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      text-align: center;
+      background: linear-gradient(135deg, #243b55 0%, #1d354f 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 32px 20px;
+    }
+
+    .bottom-cta h2 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+    }
+
+    .bottom-cta p {
+      margin: 0 auto 20px;
+      max-width: 540px;
+      opacity: 0.9;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <a href="/apps/">← Webアプリ・ツール一覧へ戻る</a>
+    <span style="color:#6c757d; font-size:0.82rem;">www.pccpmdev.jp / apps / blues-harp-simulator</span>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">使い方・音響物理解説ガイド</div>
+    <h1>Blues Harp Reed Simulator</h1>
+    <p>
+      ハーモニカ（10ホールズ）の吹奏音から、カバープレートの中で起きている「2枚のリードの振動」と「空気の流れ」をリアルタイムに可視化するWebシミュレーターの解説ページです。
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-launch" href="https://mtysyss.github.io/blues-harp-simulator/" target="_blank" rel="noopener noreferrer">
+        ▶ アプリを起動する（無料・登録不要）
+      </a>
+      <a class="btn btn-github" href="https://github.com/mtysyss/blues-harp-simulator" target="_blank" rel="noopener noreferrer">
+        💻 GitHub リポジトリを見る
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. アプリの概要 -->
+    <section class="guide-card">
+      <h2 class="section-title"><span class="step-num">概要</span> このシミュレーターでできること</h2>
+      <p>
+        ブルースハープは、カバープレートに覆われているため「今どのリードがどのように揺れているのか」を演奏中に直接見ることができません。特に<strong>ベンド</strong>や<strong>オーバーブロー</strong>といった高度なテクニックでは、息の向きとは逆側のリードが共鳴したり、本来のリードがロックして止まったりと、直感とは異なる物理現象が起きています。
+      </p>
+      <p>
+        本ツールは、スマホやPCのマイクから拾った音程（周波数）と音量をもとに、<strong>「今どの奏法になっているか」を自動判定し、断面アニメーションでスローモーション再現</strong>します。音を出せない環境でも、テスト用スライダーを使って自由に動きを観察できます。
+      </p>
+    </section>
+
+    <!-- 2. 基本の使い方 -->
+    <section class="guide-card">
+      <h2 class="section-title"><span class="step-num">使い方</span> 3ステップで始める基本操作</h2>
+      <div class="steps-grid">
+        <div class="step-box">
+          <h3>STEP 1：機種とキーを選ぶ</h3>
+          <p>
+            画面下部の設定パネルから、お手持ちのハーモニカの機種（HOHNER, SUZUKI, TOMBO, SEYDEL等）とキー（C調、A調、G調など）を選択します。機種ごとの調律やリード材質が自動反映されます。
+          </p>
+        </div>
+        <div class="step-box">
+          <h3>STEP 2：吹く穴（1〜10番）を選ぶ</h3>
+          <p>
+            画面上部のホールボタンから、これから吹く（または吸う）穴番号をタップします。選択した穴に応じて、その穴で出せる音名と判定レンジが自動で切り替わります。
+          </p>
+        </div>
+        <div class="step-box">
+          <h3>STEP 3：マイクを開始して吹く</h3>
+          <p>
+            「🎤 マイク入力を開始」を押し、ブラウザのマイク使用を許可して演奏します。判定された奏法名・周波数・入力レベルとともに、2枚のリードがリアルタイムに振動します。
+          </p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 音を出せない環境や、じっくり観察したいときは？</strong>
+        <ul>
+          <li><strong>テスト用マニュアルスライダー：</strong>チェックを入れるとマイクを使わずに仮想の周波数・息圧を動かせます。「通常ブロー」「ドローベンド」「オーバーブロー」などのクイックボタンで一発再現も可能です。</li>
+          <li><strong>スロー倍率・一時停止・コマ送り：</strong>「1/60倍速」などのスロー調整や「⏸ 一時停止」「⏭ 1コマ送り」を使うと、2枚のリードが逆位相で動く瞬間やロック状態を静止画のように確認できます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. リードの動きの見方 -->
+    <section class="guide-card">
+      <h2 class="section-title"><span class="step-num">仕組み</span> アニメーションの見方（4つの奏法）</h2>
+      <p>
+        1つの穴の中には、上側に<strong>ブローリード（内側取り付け）</strong>、下側に<strong>ドローリード（外側取り付け）</strong>の2枚が配置されています。奏法によって次のように動きが変化します。
+      </p>
+      <div class="mech-grid">
+        <div class="mech-item">
+          <span class="mech-badge b-blow">吹き込み気流 ➔</span>
+          <h3>通常ブロー (Blow)</h3>
+          <p>上のブローリードだけが固有振動数で大きく振動します。下のドローリードは息の圧力で外側へわずかに押されるだけで音は鳴りません。</p>
+        </div>
+        <div class="mech-item">
+          <span class="mech-badge b-draw">⬅ 吸い込み気流</span>
+          <h3>通常ドロー (Draw)</h3>
+          <p>下のドローリードだけがチャンバー内側へ引き込まれながら大きく振動します。上のブローリードは負圧でわずかに引かれます。</p>
+        </div>
+        <div class="mech-item">
+          <span class="mech-badge b-bend">2枚同時共鳴</span>
+          <h3>ベンド (Draw / Blow Bend)</h3>
+          <p>ベンドを深める（0〜100%）につれ、本来のリードと反対側のリードが<strong>逆位相で同時に共鳴振動</strong>を始め、2枚の固有振動数の中間へと音程が下がります。</p>
+        </div>
+        <div class="mech-item">
+          <span class="mech-badge b-over">ロック＆強制振動</span>
+          <h3>オーバーブロー / オーバードロー</h3>
+          <p>強い息圧により本来のリードがスリット内で<strong>完全にロック（赤く表示されて停止）</strong>し、行き場を失った空気が反対側のリードを外へ押し開いて半音高い音で振動させます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 収録メーカー・機種プリセット一覧 -->
+    <section class="guide-card">
+      <h2 class="section-title"><span class="step-num">仕様</span> 収録メーカー・機種プリセット一覧</h2>
+      <p>
+        ブルースハープはメーカーやモデルによって基準ピッチ（442Hz / 443Hz）や和音の響きを整える調律（コンプロマイズド調律・純正律・平均律）、リードの金属材質が異なります。本シミュレーターでは代表8機種の特性を再現しています。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>メーカー / 機種</th>
+              <th>基準ピッチ</th>
+              <th>調律傾向</th>
+              <th>リード材質（画面上の色・しなり）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HOHNER Special 20</strong></td>
+              <td>443.0 Hz</td>
+              <td>コンプロマイズド調律</td>
+              <td>ブラス（真鍮 / ゴールド）</td>
+            </tr>
+            <tr>
+              <td><strong>HOHNER Marine Band 1896</strong></td>
+              <td>443.0 Hz</td>
+              <td>19限界純正律 (Just)</td>
+              <td>ブラス（真鍮 / ゴールド）</td>
+            </tr>
+            <tr>
+              <td><strong>HOHNER Golden Melody</strong></td>
+              <td>443.0 Hz</td>
+              <td>平均律 (Equal)</td>
+              <td>ブラス（真鍮 / ゴールド）</td>
+            </tr>
+            <tr>
+              <td><strong>HOHNER Marine Band Crossover</strong></td>
+              <td>443.0 Hz</td>
+              <td>コンプロマイズド調律</td>
+              <td>ブラス（真鍮 / ゴールド）</td>
+            </tr>
+            <tr>
+              <td><strong>SUZUKI MANJI (M-20)</strong></td>
+              <td>442.0 Hz</td>
+              <td>コンプロマイズド調律</td>
+              <td>リン青銅（ブロンズ）</td>
+            </tr>
+            <tr>
+              <td><strong>SUZUKI OLIVE (C-20)</strong></td>
+              <td>442.0 Hz</td>
+              <td>平均律寄り調律</td>
+              <td>リン青銅（ブロンズ）</td>
+            </tr>
+            <tr>
+              <td><strong>TOMBO Lee Oskar (メジャーボーイ)</strong></td>
+              <td>442.0 Hz</td>
+              <td>コンプロマイズド調律</td>
+              <td>ブラス（真鍮 / ゴールド）</td>
+            </tr>
+            <tr>
+              <td><strong>SEYDEL 1847 Classic / Silver</strong></td>
+              <td>442.0 Hz</td>
+              <td>コンプロマイズド調律</td>
+              <td>ステンレススチール（シルバー・高剛性）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. スマホ利用時のヒント・プライバシー -->
+    <section class="guide-card">
+      <h2 class="section-title"><span class="step-num">補足</span> スマホでのご利用・プライバシーについて</h2>
+      <div class="tip-box warn">
+        <strong>📱 iPhone / Android でうまく音を拾えないときのチェックポイント</strong>
+        <ul>
+          <li><strong>マイクとの距離：</strong>スマホのマイク穴に息が直接当たると風切り音で音程が乱れるため、<strong>30cm〜50cmほど離して</strong>吹くと綺麗に検出されます。</li>
+          <li><strong>ノイズ除去しきい値：</strong>周囲の雑音で反応してしまう場合は「マイクノイズ除去しきい値」スライダーを右（2.5%〜4.0%程度）に上げて調整してください。</li>
+          <li><strong>セキュリティとプライバシー：</strong>マイクから入力された音声はすべてお使いの端末（ブラウザ）内でのみリアルタイム解析され、外部サーバーへ録音・送信されることは一切ありません。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <div class="bottom-cta">
+      <h2>さっそくリードの動きを見てみましょう</h2>
+      <p>PC・スマートフォンのブラウザから、インストール不要ですぐにお使いいただけます。</p>
+      <a class="btn btn-launch" href="https://mtysyss.github.io/blues-harp-simulator/" target="_blank" rel="noopener noreferrer">
+        ▶ Blues Harp Reed Simulator を開く
+      </a>
+    </div>
+
+    <footer>
+      &copy; PCC開発 (www.pccpmdev.jp) ｜ 本ツールは非公式の個人開発シミュレーターであり、各ハーモニカメーカーとは関係ありません。
+    </footer>
+  </main>
+
+</body>
+</html>
