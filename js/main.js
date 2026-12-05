@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const dispLevel = document.getElementById("disp-level");
 
   const ICON_MIC_ON = `
-    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
       <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
       <line x1="12" y1="19" x2="12" y2="23"></line>
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <span>マイク入力を開始</span>`;
 
   const ICON_MIC_STOP = `
-    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+    <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
       <rect x="6" y="6" width="12" height="12" rx="2"></rect>
     </svg>
     <span>マイク入力を停止</span>`;
@@ -219,6 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // マニュアルテストモード切り替え
   chkManualMode.addEventListener("change", (e) => {
     if (e.target.checked) {
       if (analyzer.isRunning) {

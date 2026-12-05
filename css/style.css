@@ -535,7 +535,12 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .btn-icon {
-  width: 1.1em;
-  height: 1.1em;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+}
+
+.mini-btn .btn-icon {
+  width: 15px;
+  height: 15px;
 }
